@@ -1,44 +1,33 @@
-import React from 'react';
-import {BrowserRouter as Router, Switch, Route, Link, useParams, useRouteMatch} from 'react-router-dom';
-import Home from './components/Home';
-import Animes from './components/Animes';
-import Admin from './components/Admin';
+import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom"
+import Home from "./components/Home"
+import Animes from "./components/Animes"
+import Admin from "./components/Admin"
+
+function Anime() {
+  const { id } = useParams()
+  return <h1>Anime {id}</h1>
+}
 
 export default function App() {
   return (
-    <Router>
-  <div className="container">
-    <div className="row">
+    <BrowserRouter>
+      <div className="container">
         <h1 className="mt-3">Anime Collection</h1>
-        <hr className="mb-3"/>
-    </div>
-    <div className="row">
-        <div className="col-md-2">
-            <nav>
-                <ul className="list-group">
-                    <li className="list-group-item"><Link to="/">Home</Link></li>
-                    <li className="list-group-item"><Link to="/animes">Anime</Link></li>
-                    <li className="list-group-item"><Link to="/admin">Admin</Link></li>
-                </ul>
-            </nav>
-        </div>
-        <div className="col-md-10">
-          <Switch>
-            <Route path="/animes/:id" component={Anime} />
-            <Route path="/animes"><Animes /></Route>
-            <Route path="/admin"><Admin /></Route>
-            <Route path="/"><Home /></Route>
-          </Switch>          
-        </div>
-    </div>
-  </div>    
-  </Router>
-  );
-}
+        <hr />
 
-function Anime(props){
-  let {id} = useParams();
-  return(
-    <h1>Anime {id}</h1>
-  );
+        <nav>
+          <Link to="/">Home</Link> |{" "}
+          <Link to="/animes">Anime</Link> |{" "}
+          <Link to="/admin">Admin</Link>
+        </nav>
+
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/animes" element={<Animes />} />
+          <Route path="/animes/:id" element={<Anime />} />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
+  )
 }
